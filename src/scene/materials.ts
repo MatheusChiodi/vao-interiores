@@ -108,7 +108,7 @@ export const createMaterials = (maps: Maps, lightMap: Texture, anisotropy: numbe
   const floor = new MeshStandardMaterial({
     map: maps.floorDiff, normalMap: maps.floorNor, roughnessMap: maps.floorArm, roughness: 1, lightMap,
   });
-  floor.normalScale.setScalar(0.7);
+  floor.normalScale.setScalar(0.38);
   floor.onBeforeCompile = bakedLighting;
 
   const wall = new MeshStandardMaterial({ map: maps.wallDiff, normalMap: maps.wallNor, roughness: 0.94, lightMap });

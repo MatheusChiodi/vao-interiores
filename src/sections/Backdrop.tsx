@@ -32,6 +32,11 @@ export const Backdrop = () => {
   }, []);
 
   const furnished = failed || prefersReducedMotion();
+  // The still room is already furnished, so the headline needs a surface of its own.
+  useEffect(() => {
+    document.documentElement.classList.toggle('still', furnished);
+  }, [furnished]);
+
   return (
     <div className="backdrop" data-ready={ready} aria-hidden="true">
       <picture>

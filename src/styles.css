@@ -80,6 +80,11 @@ main:focus, h2:focus { outline: none; }
 .hero h1 { font-size: clamp(3rem, 7.6vw, 7.4rem); line-height: 0.93; letter-spacing: -0.035em; max-width: 8.5em; }
 .hero p { max-width: 27rem; margin: 1.5rem 0 1.7rem; font-size: 1.125rem; line-height: 1.5; }
 
+.still .hero { min-height: 100svh; }
+.still .hero-text { width: min(34rem, 60%); padding: 2.2rem 2.4rem 2.4rem; margin-top: 6svh; background: var(--cal); }
+.still .hero h1 { font-size: clamp(2.6rem, 5.6vw, 5rem); }
+.still .top ul { padding: 0 1.4rem; background: var(--cal); }
+
 /* Montagem */
 .step { min-height: 150svh; display: flex; align-items: center; padding: 0 var(--margem); }
 .step-right { justify-content: flex-end; }
@@ -185,8 +190,7 @@ main:focus, h2:focus { outline: none; }
 .closing-card dl div { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.6rem 0; border-top: 1px solid #8a967a; }
 .closing-card dd { text-align: right; }
 .signature { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 2rem; padding: 1.2rem var(--margem); background: var(--tinta); font-size: 0.975rem; }
-.signature p { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.3em; }
-.signature a { display: inline-flex; align-items: center; min-height: 44px; }
+.signature a { display: inline-block; line-height: 1.5rem; padding: 0.65rem 0; }
 
 /* Hora */
 .hour {
@@ -208,13 +212,14 @@ main:focus, h2:focus { outline: none; }
 
 /* Em pé: a cena em cima, o texto embaixo */
 @media (max-aspect-ratio: 9/10) {
-  .top li:not(:last-child) { display: none; }
+  .top li:not(:nth-child(2)) { display: none; }
   .hero-text { margin-left: 0; padding-top: 4svh; }
   .hero h1 { font-size: clamp(2.9rem, 14.5vw, 6rem); }
   .step, .step-quadro { min-height: 160svh; align-items: flex-end; padding-bottom: 32svh; justify-content: stretch; }
   .step .caption { width: min(30rem, 100%); margin-left: 0; padding: 1.3rem 1.4rem 1.4rem; }
   .step-right .caption { margin-left: auto; }
   .caption-hour { margin-bottom: 1rem; }
+  .still .hero-text { width: 100%; padding: 1.4rem; }
   .materials { padding: 0; align-items: flex-end; }
   .board { position: relative; width: 100%; min-height: 0; margin-top: 62svh; padding: 1.8rem var(--margem) 2rem; }
   .materials { min-height: 0; }
@@ -241,6 +246,7 @@ main:focus, h2:focus { outline: none; }
   .hero h1 { font-size: 3.2rem; }
   .hero p { margin: 0.8rem 0 1rem; font-size: 1rem; max-width: 30rem; }
   .hero-text { padding-top: 0; }
+  .still .hero-text { margin-top: 0; padding: 1.2rem; }
   .wordmark { min-height: 3.4rem; font-size: 1.6rem; }
   .caption, .night-text { padding: 1.1rem 1.3rem; width: min(21rem, 48%); }
   .step .caption { padding-bottom: 1.2rem; }

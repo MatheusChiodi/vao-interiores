@@ -2,14 +2,14 @@ import { process } from '../content';
 
 /** Floor plan of the very room shown in 3D. One unit is one centimetre. */
 const Plan = () => (
-  <svg className="plan" viewBox="-70 -50 760 640" role="img" aria-labelledby="planta-titulo">
+  <svg className="plan" viewBox="-40 -72 680 640" role="img" aria-labelledby="planta-titulo">
     <title id="planta-titulo">
       Planta da sala: janela à esquerda, sofá encostado na parede do fundo, tapete e mesa no centro, poltrona perto da janela, com o caminho do sol às 9h, ao meio-dia e às 17h.
     </title>
     <g className="plan-sun">
-      <path d="M0 110 390 390 390 560 0 0Z" transform="translate(0 0)" className="sun-morning" />
-      <path d="M0 110 190 84 190 364 0 390Z" className="sun-noon" />
-      <path d="M0 110 176 0 600 0 600 15 0 390Z" className="sun-evening" />
+      <path d="M0 110 600 416V560H333L0 390Z" className="sun-morning" />
+      <path d="M0 110 210 80V360L0 390Z" className="sun-noon" />
+      <path d="M0 110 176 0H600V15L0 390Z" className="sun-evening" />
     </g>
     <g className="plan-walls">
       <path d="M-32 110V-32H632V560H600V0H0V110Z" />
@@ -31,9 +31,9 @@ const Plan = () => (
       <text x="355" y="220" textAnchor="middle">mesa</text>
       <text x="485" y="330" textAnchor="end">tapete</text>
       <text x="155" y="265" textAnchor="middle">poltrona</text>
-      <text x="205" y="490">9h</text>
-      <text x="150" y="380">12h</text>
-      <text x="545" y="120">17h</text>
+      <text x="440" y="490">9h</text>
+      <text x="217" y="352">12h</text>
+      <text x="240" y="150">17h</text>
     </g>
     <g className="plan-size">
       <path d="M0 -44V-36M600 -44V-36M0 -40H600" />

@@ -145,6 +145,7 @@ const build = (loaded: Texture[], scenes: Group[], light: LightField, anisotropy
   };
   block(-3.32, -3.02, -1, 0.31, -4, 6);
   block(-3.32, -3.02, 2.53, 4.5, -4, 6);
+  block(-3.32, 3.2, 2.93, 3.1, -4, 6);
   block(-3.32, -3.02, 0.31, 2.53, -4, -1.51);
   block(-3.32, -3.02, 0.31, 2.53, 1.31, 6);
 
