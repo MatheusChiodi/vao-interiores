@@ -13,13 +13,13 @@ interface Stop {
 }
 
 const stops: Stop[] = [
-  { at: 0, sun: '#ffd9ae', sunPower: 12, sky: '#f4f4f3', skyPower: 4.6, exposure: 3.9 },
+  { at: 0, sun: '#ffd9ae', sunPower: 12, sky: '#f4f4f3', skyPower: 5.4, exposure: 4.4 },
   { at: 1, sun: '#fff0d9', sunPower: 9, sky: '#f3f5f8', skyPower: 5.2, exposure: 3.3 },
   { at: 2, sun: '#fff5e6', sunPower: 9, sky: '#f5f6f8', skyPower: 5.6, exposure: 3.1 },
   { at: 3, sun: '#ffe2b8', sunPower: 9, sky: '#f3f1ee', skyPower: 4.8, exposure: 3.3 },
   { at: 3.95, sun: '#ffc07e', sunPower: 8.5, sky: '#f6e2cf', skyPower: 3.4, exposure: 3.8 },
   { at: 4.3, sun: '#ff9a55', sunPower: 1.6, sky: '#cdb9c6', skyPower: 1.6, exposure: 4.6 },
-  { at: 4.55, sun: '#ff8a4a', sunPower: 0, sky: '#7f90c4', skyPower: 0.7, exposure: 6 },
+  { at: 4.55, sun: '#ff8a4a', sunPower: 0, sky: '#7f90c4', skyPower: 1.2, exposure: 6 },
   { at: 5, sun: '#ff8a4a', sunPower: 0, sky: '#4a5f99', skyPower: 0.2, exposure: 7.2 },
 ];
 

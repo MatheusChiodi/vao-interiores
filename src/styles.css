@@ -73,7 +73,7 @@ main:focus, h2:focus { outline: none; }
   display: inline-flex; align-items: flex-end; min-height: 5.6rem; padding: 0 1.5rem 0.75rem 1rem; background: var(--oliva-fundo); color: var(--cal);
   font: 500 2.1rem/1 var(--titulo); letter-spacing: -0.03em; text-decoration: none;
 }
-.top ul { display: flex; gap: clamp(1.2rem, 2.6vw, 2.6rem); }
+.top ul { padding: 0 1.4rem; background: var(--cal); display: flex; gap: clamp(1.2rem, 2.6vw, 2.6rem); }
 .top li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .top li a:hover { text-decoration: underline; }
 .hero-text { margin-left: 40%; padding-top: clamp(2rem, 9svh, 6.5rem); }
@@ -83,7 +83,6 @@ main:focus, h2:focus { outline: none; }
 .still .hero { min-height: 100svh; }
 .still .hero-text { width: min(34rem, 60%); padding: 2.2rem 2.4rem 2.4rem; margin-top: 6svh; background: var(--cal); }
 .still .hero h1 { font-size: clamp(2.6rem, 5.6vw, 5rem); }
-.still .top ul { padding: 0 1.4rem; background: var(--cal); }
 
 /* Montagem */
 .step { min-height: 150svh; display: flex; align-items: center; padding: 0 var(--margem); }
@@ -234,6 +233,7 @@ main:focus, h2:focus { outline: none; }
   .closing-card { width: 100%; padding: 2rem var(--margem); }
 }
 @media (max-width: 560px) {
+  .plan text { font-size: 25px; }
   .price-list li { grid-template-columns: 1fr; }
   .price { grid-column: 1; grid-row: auto; text-align: left; }
   .price strong { display: inline; }

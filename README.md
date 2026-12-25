@@ -24,6 +24,8 @@ Vite, React 19, TypeScript, three.js com React Three Fiber, drei e postprocessin
 - `src/scene/Room.tsx` monta a sala e assenta os móveis. `src/scene/palettes.ts` guarda as três paletas de materiais.
 - Sem WebGL ou com movimento reduzido, a página usa uma vista parada da sala e mantém todo o conteúdo.
 
+Os scripts que modelaram a sala e calcularam a luz ficam em `scripts/blender/`, como referência. Eles rodam com o módulo `bpy` numa pasta de trabalho à parte e não fazem parte do build.
+
 ## Créditos
 
 Modelos e materiais do [Poly Haven](https://polyhaven.com), CC0, obtidos já otimizados pelo pacote npm [`fitout-assets`](https://www.npmjs.com/package/fitout-assets):

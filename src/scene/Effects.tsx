@@ -24,7 +24,7 @@ export const Effects = ({ focus }: { focus: { point: Vector3; depth: number } })
       <DepthOfField ref={dof} focusDistance={4} focusRange={3} bokehScale={3.2} resolutionScale={0.6} />
       <Bloom mipmapBlur luminanceThreshold={2.6} luminanceSmoothing={1.2} intensity={0.22} radius={0.7} />
       <ToneMapping mode={ToneMappingMode.AGX} />
-      <Vignette offset={0.28} darkness={0.34} />
+      <Vignette offset={0.28} darkness={0.28} />
       <SMAA />
       <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.05} />
     </EffectComposer>

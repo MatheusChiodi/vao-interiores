@@ -131,7 +131,7 @@ export class LightField {
   update(day: Day, bounce: Color, presence: number) {
     const set = (i: number, color: { r: number; g: number; b: number }, scale: number) =>
       this.weights[i].set(color.r * bounce.r, color.g * bounce.g, color.b * bounce.b).multiplyScalar(scale);
-    set(0, day.sky, 0.8 + 0.2 * presence);
+    set(0, day.sky, 0.92 + 0.08 * presence);
     day.weights.forEach((weight, i) => set(i + 1, day.sun, weight * presence));
     // Balanced towards tungsten, as a camera would at night.
     set(6, { r: 0.8, g: 1.06, b: 1.6 }, day.lamps);
