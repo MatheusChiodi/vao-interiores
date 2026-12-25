@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Bloom, DepthOfField, EffectComposer, N8AO, Noise, ToneMapping, Vignette } from '@react-three/postprocessing';
+import { Bloom, DepthOfField, EffectComposer, HueSaturation, N8AO, Noise, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { BlendFunction, ToneMappingMode, type DepthOfFieldEffect } from 'postprocessing';
 import type { Vector3 } from 'three';
 
@@ -24,8 +24,10 @@ export const Effects = ({ focus }: { focus: { point: Vector3; depth: number } })
       <DepthOfField ref={dof} focusDistance={4} focusRange={3} bokehScale={3.2} resolutionScale={0.6} />
       <Bloom mipmapBlur luminanceThreshold={2.6} luminanceSmoothing={1.2} intensity={0.22} radius={0.7} />
       <ToneMapping mode={ToneMappingMode.AGX} />
-      <Vignette offset={0.28} darkness={0.42} />
-      <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.22} />
+      <HueSaturation saturation={0.08} />
+      <Vignette offset={0.28} darkness={0.34} />
+      <SMAA />
+      <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.05} />
     </EffectComposer>
   );
 };

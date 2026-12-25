@@ -1,6 +1,6 @@
 export const Night = () => (
-  <section className="night" data-cam="noite" data-arrive="noite" aria-labelledby="noite-titulo">
-    <div className="night-text">
+  <section className="night" aria-labelledby="noite-titulo">
+    <div className="night-text" data-cam="noite" data-arrive="noite" data-low>
       <time>18h40</time>
       <h2 id="noite-titulo">Aí a luz troca de dono</h2>
       <p>

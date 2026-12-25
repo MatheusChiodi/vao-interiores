@@ -68,9 +68,10 @@ main:focus, h2:focus { outline: none; }
 
 /* Abertura */
 .hero { position: relative; min-height: 150svh; padding: 0 var(--margem); }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-top: 1.4rem; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .wordmark {
-  display: inline-flex; align-items: center; min-height: 44px; font: 500 2.1rem/1 var(--titulo); letter-spacing: -0.03em; text-decoration: none;
+  display: inline-flex; align-items: flex-end; min-height: 5.6rem; padding: 0 1.5rem 0.75rem 1rem; background: var(--oliva-fundo); color: var(--cal);
+  font: 500 2.1rem/1 var(--titulo); letter-spacing: -0.03em; text-decoration: none;
 }
 .top ul { display: flex; gap: clamp(1.2rem, 2.6vw, 2.6rem); }
 .top li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
@@ -189,9 +190,9 @@ main:focus, h2:focus { outline: none; }
 
 /* Hora */
 .hour {
-  position: fixed; z-index: 5; right: var(--margem); bottom: 1.6rem; display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 1rem 0.6rem 0.8rem;
+  position: fixed; z-index: 5; left: var(--margem); top: 0; display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 1rem 0.6rem 0.8rem;
   background: var(--tinta); color: var(--cal); font: 400 1.15rem/1 var(--titulo); font-variant-numeric: tabular-nums; pointer-events: none;
-  transform: translateY(200%); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(-110%); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .hour[data-visible='true'] { transform: none; }
 .hour span { min-width: 3.4rem; }
@@ -220,7 +221,6 @@ main:focus, h2:focus { outline: none; }
   .board-detail { min-height: 12rem; }
   .night { align-items: flex-end; padding-bottom: 45svh; }
   .night-text { padding: 1.5rem; }
-  .hour { right: 0; bottom: 0; padding: 0.5rem 0.8rem; font-size: 1rem; }
   .services { padding-top: 45svh; }
   .sheet { width: 100%; }
   .visit { padding: 45svh 0 12svh; }
@@ -241,14 +241,13 @@ main:focus, h2:focus { outline: none; }
   .hero h1 { font-size: 3.2rem; }
   .hero p { margin: 0.8rem 0 1rem; font-size: 1rem; max-width: 30rem; }
   .hero-text { padding-top: 0; }
-  .top { padding-top: 0.4rem; }
+  .wordmark { min-height: 3.4rem; font-size: 1.6rem; }
   .caption, .night-text { padding: 1.1rem 1.3rem; width: min(21rem, 48%); }
   .step .caption { padding-bottom: 1.2rem; }
   .caption-hour, .night-text time { margin-bottom: 0.7rem; }
   .caption h3 { font-size: 1.45rem; }
   .caption p, .night-text p { font-size: 0.975rem; line-height: 1.4; }
   .board { position: relative; width: 50%; justify-content: flex-start; }
-  .hour { bottom: 0; right: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

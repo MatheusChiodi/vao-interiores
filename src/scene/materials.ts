@@ -128,8 +128,8 @@ export const createMaterials = (maps: Maps, lightMap: Texture, anisotropy: numbe
     return material;
   };
 
-  const wood = new MeshStandardMaterial({ map: maps.floorDiff, color: '#d2b595', roughness: 0.48 });
-  const frame = new MeshStandardMaterial({ map: maps.floorDiff, color: '#b89a7c', roughness: 0.5 });
+  const wood = new MeshStandardMaterial({ map: maps.floorDiff, color: '#c9b397', roughness: 0.48 });
+  const frame = new MeshStandardMaterial({ map: maps.floorDiff, color: '#a69078', roughness: 0.5 });
   const metal = new MeshStandardMaterial({ color: '#1f1c19', metalness: 0.9, roughness: 0.42 });
 
   /** Sheer linen glows when the sun or the sky is behind it. */

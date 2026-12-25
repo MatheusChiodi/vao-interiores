@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import {
-  BoxGeometry, Color, DirectionalLight, Group, Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshPhysicalMaterial, MeshStandardMaterial,
+  BoxGeometry, BufferAttribute, Color, DirectionalLight, Group, Mesh, MeshBasicMaterial, MeshDepthMaterial, MeshPhysicalMaterial, MeshStandardMaterial,
   MultiplyBlending, NoColorSpace, Object3D, PerspectiveCamera, PlaneGeometry, RGBADepthPacking, SpotLight, SRGBColorSpace, TextureLoader, Vector3,
-  type Texture,
+  type BufferGeometry, type Texture,
 } from 'three';
 import layout from './layout.json';
 import floorUv from './floor-uv.json';
@@ -102,6 +102,31 @@ const build = (loaded: Texture[], scenes: Group[], light: LightField, anisotropy
     node.material = byName[(node.material as MeshStandardMaterial).name] ?? node.material;
     node.castShadow = node.receiveShadow = true;
   });
+  // Meshopt stores positions as integers plus a node transform. Bake it back to metres,
+  // so the nodes are free to move and the shaders can rely on real units.
+  sala.updateMatrixWorld(true);
+  sala.traverse((node) => {
+    if (!(node instanceof Mesh)) return;
+    const geometry = (node.geometry as BufferGeometry).clone();
+    (['position', 'normal'] as const).forEach((name) => {
+      const source = geometry.attributes[name];
+      const values = new Float32Array(source.count * 3);
+      for (let i = 0; i < source.count; i++) {
+        values[i * 3] = source.getX(i);
+        values[i * 3 + 1] = source.getY(i);
+        values[i * 3 + 2] = source.getZ(i);
+      }
+      geometry.setAttribute(name, new BufferAttribute(values, 3));
+    });
+    geometry.applyMatrix4(node.matrixWorld);
+    node.geometry = geometry;
+  });
+  sala.traverse((node) => {
+    node.position.set(0, 0, 0);
+    node.quaternion.identity();
+    node.scale.setScalar(1);
+    node.matrixWorldNeedsUpdate = true;
+  });
   const paint = (object: Object3D, material: MeshStandardMaterial) =>
     object.traverse((node) => {
       if (node instanceof Mesh) node.material = material;
@@ -125,11 +150,12 @@ const build = (loaded: Texture[], scenes: Group[], light: LightField, anisotropy
 
   const anchor = (content: Object3D, options: { scale?: number; flip?: boolean; lean?: [number, number, number] } = {}) => {
     const holder = new Group();
-    content.position.set(0, 0, 0);
-    if (options.flip) content.rotation.y += Math.PI;
-    if (options.lean) content.rotation.set(...options.lean);
-    if (options.scale) content.scale.multiplyScalar(options.scale);
-    holder.add(content);
+    const inner = new Group();
+    if (options.flip) inner.rotation.y = Math.PI;
+    if (options.lean) inner.rotation.set(...options.lean);
+    if (options.scale) inner.scale.setScalar(options.scale);
+    inner.add(content);
+    holder.add(inner);
     holder.traverse((node) => {
       node.castShadow = node.receiveShadow = true;
     });
@@ -231,13 +257,17 @@ const build = (loaded: Texture[], scenes: Group[], light: LightField, anisotropy
   add('table', anchor(table), 'mesa', [0, 0.95], 1.9, [0.03, 0.05]);
   add('side', anchor(side, { scale: 0.8 }), 'mesa', [0.1, 1], 2.4, [0, 0.05]);
   [...books.children].sort((a, b) => a.name.localeCompare(b.name)).forEach((book, i) => {
-    const offset = book.position.clone();
-    const turn = book.rotation.y;
-    book.rotation.set(0, 0, 0);
-    const holder = anchor(book);
-    const piece = add('books', holder, 'livros', [i * 0.13, 0.42 + i * 0.14], 0.75, [0.12, i % 2 ? 0.16 : -0.16]);
-    piece.rest.add(offset);
-    piece.turn += turn;
+    // The scanned covers are all the same dark brown: dye each one.
+    const dye = [[3.4, 3.0, 2.4], [1.5, 2.6, 1.7], [5.2, 4.8, 4.2], [2.6, 1.7, 1.1]][i % 4];
+    book.traverse((node) => {
+      if (!(node instanceof Mesh)) return;
+      const source = node.material as MeshStandardMaterial;
+      if (!source.name.includes('cover')) return;
+      const cover = source.clone();
+      cover.color.setRGB(dye[0], dye[1], dye[2]);
+      node.material = cover;
+    });
+    add('books', anchor(book), 'livros', [i * 0.13, 0.42 + i * 0.14], 0.75, [0.12, i % 2 ? 0.16 : -0.16]);
   });
   add('vase', anchor(vase, { scale: 0.62 }), 'livros', [0.5, 1], 0.8, [0.05, 0.08]);
   add('plant', anchor(plant), 'livros', [0.1, 0.9], 2.4, [0.04, 0.03]);
@@ -276,6 +306,12 @@ const build = (loaded: Texture[], scenes: Group[], light: LightField, anisotropy
       const material = (source as MeshStandardMaterial).clone() as MeshPhysicalMaterial;
       node.material = material;
       material.emissive = new Color(0, 0, 0);
+      material.onBeforeCompile = (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <emissivemap_fragment>',
+          '#include <emissivemap_fragment>\n float facing = saturate(dot(normal, normalize(vViewPosition)));\n totalEmissiveRadiance *= 0.22 + 0.78 * facing * facing;'
+        );
+      };
       globe.push(material);
     }
   });
@@ -337,6 +373,7 @@ export const Room = ({ light, story, focus, covered, onReady }: RoomProps) => {
   );
   const day = useMemo(() => new Day(), []);
   const bounce = useMemo(() => new Color(1, 1, 1), []);
+  const wallTint = useMemo(() => new Color(), []);
   const pointer = useRef({ x: 0, y: 0, sx: 0, sy: 0 });
   const state = useRef({ scroll: window.scrollY, entrance: 0, frames: 0, ready: false, snapPalette: true, key: '' });
 
@@ -356,7 +393,7 @@ export const Room = ({ light, story, focus, covered, onReady }: RoomProps) => {
   }, []);
   const spot = useMemo(() => {
     const [x, , z] = places.lamp;
-    const value = new SpotLight('#ffb36b', 0, 7, 58 * RAD, 0.35, 2);
+    const value = new SpotLight('#ffc894', 0, 7, 58 * RAD, 0.35, 2);
     value.position.set(x, 1.42, z);
     value.target.position.set(x, 0, z);
     value.castShadow = high;
@@ -406,7 +443,7 @@ export const Room = ({ light, story, focus, covered, onReady }: RoomProps) => {
     now.scroll = story.still || Math.abs(window.scrollY - now.scroll) < 0.4 ? window.scrollY : damp(now.scroll, window.scrollY, 11, delta);
     if (now.scroll !== window.scrollY) moving = true;
     if (now.ready && now.entrance < 1) {
-      now.entrance = story.still ? 1 : Math.min(1, now.entrance + delta / 2.2);
+      now.entrance = story.still || import.meta.env.MODE === 'poster' ? Number(story.still) : Math.min(1, now.entrance + delta / 2.2);
       moving = true;
     }
     const p = pointer.current;
@@ -450,9 +487,13 @@ export const Room = ({ light, story, focus, covered, onReady }: RoomProps) => {
     const blend = now.snapPalette ? 1 : 1 - Math.exp(-5 * delta);
     now.snapPalette = false;
     let difference = 0;
+    // The empty room is always whitewashed: the headline is written over it.
+    const painted = clamp01((frame.day - 0.08) / 0.4);
+    wallTint.copy(paletteTints.cal.wall).lerp(tints.wall, painted);
     [...tintTargets(materials), ['bounce', bounce] as [keyof Tints, Color]].forEach(([name, color]) => {
-      color.lerp(tints[name], blend);
-      difference += Math.abs(color.r - tints[name].r) + Math.abs(color.g - tints[name].g) + Math.abs(color.b - tints[name].b);
+      const goal = name === 'wall' ? wallTint : tints[name];
+      color.lerp(goal, blend);
+      difference += Math.abs(color.r - goal.r) + Math.abs(color.g - goal.g) + Math.abs(color.b - goal.b);
     });
     if (difference > 0.004) moving = true;
 
@@ -466,16 +507,16 @@ export const Room = ({ light, story, focus, covered, onReady }: RoomProps) => {
     spot.intensity = 3.2 * day.lamps * 1.15;
 
     const low = 1 - clamp01((frame.day - 3) / 1.4);
-    materials.curtainGlow.value.copy(day.sky).multiplyScalar(0.10).add(sun.color.clone().multiplyScalar(0.035 + 0.02 * low));
+    materials.curtainGlow.value.copy(day.sky).multiplyScalar(0.05).add(sun.color.clone().multiplyScalar(0.035 + 0.02 * low));
     materials.shadeGlow.value.set('#ffae62').multiplyScalar(day.lamps * 0.62);
     materials.bulb.emissive.set('#ffc98f');
     materials.bulb.emissiveIntensity = day.lamps * 5;
     materials.bulbHeight.value = 1.42;
     world.globe.forEach((material) => {
       material.emissive.set('#ffb878');
-      material.emissiveIntensity = day.lamps * 0.34;
+      material.emissiveIntensity = day.lamps * 0.3;
     });
-    world.outsideMix.tint.value.copy(day.sky).multiplyScalar(0.9).add(sun.color.clone().multiplyScalar(0.06));
+    world.outsideMix.tint.value.copy(day.sky).multiplyScalar(0.55).add(sun.color.clone().multiplyScalar(0.06));
     world.outsideMix.city.value = clamp01((frame.day - 4.3) / 0.5) * day.exposure * 0.35;
 
     if (++now.frames === 3 && !now.ready) {

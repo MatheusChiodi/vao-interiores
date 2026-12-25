@@ -1,3 +1,5 @@
+import { isPortrait, stopOf } from '../lib/stops';
+
 /**
  * The script of the page: one camera, one room, one day.
  * Every DOM element with `data-cam` anchors a keyframe; `data-arrive` anchors
@@ -28,7 +30,7 @@ export interface Key extends Shot {
 export const keys: Record<string, Key> = {
   vazio: {
     position: [1.5, 1.38, 5.1], target: [-0.45, 1.2, -1.2], fov: 48, focus: [0, 0.6, -1.4], depth: 6, shift: [0, 0], day: 0,
-    portrait: { position: [1.7, 1.4, 4.9], target: [-1.35, 1.1, -0.9], fov: 33, shift: [0, 0.1] },
+    portrait: { position: [1.35, 1.35, 5], target: [-0.1, 1.05, -1.4], fov: 31, shift: [0, -0.07] },
   },
   tapete: {
     position: [1.55, 1.75, 3.7], target: [0.15, 0.25, -0.7], fov: 45, focus: [0.3, 0, -0.2], depth: 2.6, shift: [0.1, 0], day: 0.55,
@@ -39,7 +41,7 @@ export const keys: Record<string, Key> = {
     portrait: { position: [-0.2, 1.35, 2.9], target: [0.72, 0.6, -2], fov: 32, shift: [0, 0.16] },
   },
   poltrona: {
-    position: [0.75, 1.05, 2.35], target: [-1.45, 0.66, -0.05], fov: 38, focus: [-1.4, 0.55, 0.1], depth: 1.1, shift: [-0.13, 0], day: 1.9,
+    position: [0.75, 1.05, 2.35], target: [-1.45, 0.66, -0.05], fov: 38, focus: [-1.4, 0.55, 0.1], depth: 1.1, shift: [-0.17, 0], day: 1.9,
     portrait: { position: [0.95, 1.2, 2.7], target: [-1.45, 0.55, -0.05], fov: 26, shift: [0, 0.16] },
   },
   mesa: {
@@ -47,15 +49,15 @@ export const keys: Record<string, Key> = {
     portrait: { position: [1.95, 1.3, 2], target: [0.52, 0.3, -0.5], fov: 29, shift: [0, 0.17] },
   },
   livros: {
-    position: [0.02, 0.86, 1.02], target: [0.56, 0.47, -0.5], fov: 34, focus: [0.36, 0.47, -0.32], depth: 0.42, shift: [-0.13, 0], day: 3.1,
+    position: [0.02, 0.86, 1.02], target: [0.5, 0.47, -0.5], fov: 35, focus: [0.36, 0.47, -0.32], depth: 0.42, shift: [-0.1, 0], day: 3.1,
     portrait: { position: [0.02, 0.92, 1.2], target: [0.58, 0.45, -0.5], fov: 24, shift: [0, 0.17] },
   },
   quadro: {
-    position: [-0.6, 1.42, 2.7], target: [0.75, 1.5, -2.6], fov: 38, focus: [0.75, 1.7, -2.55], depth: 1.5, shift: [0.13, 0], day: 3.75,
+    position: [-0.6, 1.42, 2.7], target: [0.75, 1.5, -2.6], fov: 38, focus: [0.75, 1.7, -2.55], depth: 1.5, shift: [0.13, 0], day: 3.95,
     portrait: { position: [0.1, 1.4, 2.9], target: [0.75, 1.42, -2.6], fov: 24, shift: [0, 0.14] },
   },
   materiais: {
-    position: [1.15, 1.32, 4.1], target: [-0.1, 0.98, -1.4], fov: 44, focus: [-0.4, 0.6, -0.9], depth: 3, shift: [-0.17, 0], day: 3.7,
+    position: [1.15, 1.32, 4.1], target: [-0.1, 0.98, -1.4], fov: 44, focus: [-0.4, 0.6, -0.9], depth: 3, shift: [-0.17, 0], day: 3.9,
     portrait: { position: [1.2, 1.4, 4.4], target: [-0.35, 0.85, -1.2], fov: 32, shift: [0, 0.2] },
   },
   noite: {
@@ -103,19 +105,17 @@ export class Story {
 
   measure() {
     this.viewport = window.innerHeight;
-    this.portrait = window.innerWidth / window.innerHeight < 0.9;
+    this.portrait = isPortrait();
     const limit = document.documentElement.scrollHeight - this.viewport;
-    const top = (element: Element) => element.getBoundingClientRect().top + window.scrollY;
     this.stops = [...document.querySelectorAll<HTMLElement>('[data-cam]')]
       .map((element) => {
-        const height = Math.min(element.offsetHeight, this.viewport);
-        const y = top(element) + height / 2 - this.viewport / 2;
+        const y = stopOf(element, this.viewport, this.portrait);
         return { y: Math.min(limit, Math.max(0, y)), values: flatten(keys[element.dataset.cam!], this.portrait) };
       })
       .sort((a, b) => a.y - b.y);
     this.arrivals = [...document.querySelectorAll<HTMLElement>('[data-arrive]')].map((element) => ({
       group: element.dataset.arrive as PieceGroup,
-      y: top(element) + Math.min(element.offsetHeight, this.viewport) / 2 - this.viewport / 2,
+      y: stopOf(element, this.viewport, this.portrait),
     }));
   }
 

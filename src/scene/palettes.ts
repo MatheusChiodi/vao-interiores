@@ -21,7 +21,7 @@ const tints = (values: Record<keyof Tints, string>): Tints =>
 
 export const paletteTints: Record<PaletteId, Tints> = {
   cal: tints({
-    wall: '#f6f1e7', ceiling: '#f7f4ee', sofa: '#e0d5c0', armchair: '#75845f', pillowA: '#8a7355', pillowB: '#6f7d5a',
+    wall: '#f6f1e7', ceiling: '#f7f4ee', sofa: '#e0d5c0', armchair: '#8d9b76', pillowA: '#a98d69', pillowB: '#87956e',
     rug: '#dcd3c1', curtain: '#f3ecdd', bounce: '#ffffff',
   }),
   oliva: tints({

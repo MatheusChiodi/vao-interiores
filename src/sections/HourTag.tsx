@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { prefersReducedMotion } from '../lib/scroll';
+import { isPortrait, stopOf } from '../lib/stops';
 
 /** Hour of the day at each camera stop, in minutes after midnight. */
 const hours: Record<string, number> = {
@@ -32,14 +33,11 @@ export const HourTag = () => {
       root.current.dataset.visible = String(y > window.innerHeight * 0.35 && y < end);
     };
     const measure = () => {
-      const middle = (element: Element) => {
-        const box = element.getBoundingClientRect();
-        return box.top + window.scrollY + Math.min(box.height, window.innerHeight) / 2 - window.innerHeight / 2;
-      };
+      const middle = (element: HTMLElement) => stopOf(element, window.innerHeight, isPortrait());
       stops = [...document.querySelectorAll<HTMLElement>('[data-cam]')]
         .filter((element) => element.dataset.cam! in hours)
         .map((element) => ({ y: middle(element), minutes: hours[element.dataset.cam!] }));
-      end = middle(document.querySelector('[data-cam="noite"]')!) + window.innerHeight * 0.45;
+      end = middle(document.querySelector<HTMLElement>('[data-cam="noite"]')!) + window.innerHeight * 0.45;
       update();
     };
     measure();

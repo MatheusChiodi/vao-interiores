@@ -56,10 +56,11 @@ export class LightField {
         uniform sampler2D maps[${COUNT}];
         uniform vec3 weight[${COUNT}];
         uniform float range[${COUNT}];
-        vec3 decode(vec3 v) { return v * v; }
+        vec3 decode(vec3 v) { return v * v * v; }
         void main() {
           vec3 color = vec3(0.0);
           ${sum((i) => `range[${i}] * decode(texture2D(maps[${i}], vUv).rgb)`)}
+          color = mix(vec3(dot(color, vec3(0.2126, 0.7152, 0.0722))), color, 0.72);
           gl_FragColor = vec4(color * ${Math.PI.toFixed(6)}, 1.0);
         }`,
       depthTest: false, depthWrite: false, blending: NoBlending, toneMapped: false,
@@ -130,9 +131,10 @@ export class LightField {
   update(day: Day, bounce: Color, presence: number) {
     const set = (i: number, color: { r: number; g: number; b: number }, scale: number) =>
       this.weights[i].set(color.r * bounce.r, color.g * bounce.g, color.b * bounce.b).multiplyScalar(scale);
-    set(0, day.sky, 0.35 + 0.65 * presence);
+    set(0, day.sky, 0.8 + 0.2 * presence);
     day.weights.forEach((weight, i) => set(i + 1, day.sun, weight * presence));
-    set(6, { r: 1, g: 1, b: 1 }, day.lamps);
+    // Balanced towards tungsten, as a camera would at night.
+    set(6, { r: 0.8, g: 1.06, b: 1.6 }, day.lamps);
 
     let change = 0;
     let total = 1e-4;

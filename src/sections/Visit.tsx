@@ -59,8 +59,8 @@ export const Visit = () => {
   };
 
   return (
-    <section className="visit" id="visita" data-cam="visita" aria-labelledby="visita-titulo">
-      <div className="visit-card">
+    <section className="visit" id="visita" aria-labelledby="visita-titulo">
+      <div className="visit-card" data-cam="visita">
         {stage === 'form' && (
           <form ref={form} onSubmit={review} noValidate>
             <h2 id="visita-titulo" ref={heading} tabIndex={-1}>Pedir uma visita</h2>

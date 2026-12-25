@@ -1,7 +1,7 @@
 import { Color, Vector3 } from 'three';
 
-/** Sun positions used in the light bake: elevation and azimuth in degrees. */
-const SUN: [number, number][] = [[20, -27], [42, -16], [50, 8], [30, 34], [12, 32]];
+/** Elevation and azimuth of the sun, in degrees, at each baked position. */
+const SUN: [number, number][] = [[20, -27], [42, -16], [50, 8], [30, 34], [7.5, 32]];
 
 interface Stop {
   at: number;
@@ -13,14 +13,14 @@ interface Stop {
 }
 
 const stops: Stop[] = [
-  { at: 0, sun: '#ffd9ae', sunPower: 8.5, sky: '#dbe8ff', skyPower: 1.5, exposure: 2.1 },
-  { at: 1, sun: '#fff0d9', sunPower: 9, sky: '#e4eeff', skyPower: 1.9, exposure: 1.75 },
-  { at: 2, sun: '#fff5e6', sunPower: 9, sky: '#e8f0ff', skyPower: 2.1, exposure: 1.65 },
-  { at: 3, sun: '#ffe2b8', sunPower: 9, sky: '#e6ebf5', skyPower: 1.8, exposure: 1.75 },
-  { at: 3.75, sun: '#ffc07e', sunPower: 8.5, sky: '#f3dcc8', skyPower: 1.1, exposure: 2.05 },
-  { at: 4.2, sun: '#ff9a55', sunPower: 1.6, sky: '#c9b3c4', skyPower: 0.6, exposure: 2.8 },
-  { at: 4.45, sun: '#ff8a4a', sunPower: 0, sky: '#7f90c4', skyPower: 0.32, exposure: 3.6 },
-  { at: 5, sun: '#ff8a4a', sunPower: 0, sky: '#4a5f99', skyPower: 0.1, exposure: 4.2 },
+  { at: 0, sun: '#ffd9ae', sunPower: 12, sky: '#f4f4f3', skyPower: 4.6, exposure: 3.9 },
+  { at: 1, sun: '#fff0d9', sunPower: 9, sky: '#f3f5f8', skyPower: 5.2, exposure: 3.3 },
+  { at: 2, sun: '#fff5e6', sunPower: 9, sky: '#f5f6f8', skyPower: 5.6, exposure: 3.1 },
+  { at: 3, sun: '#ffe2b8', sunPower: 9, sky: '#f3f1ee', skyPower: 4.8, exposure: 3.3 },
+  { at: 3.95, sun: '#ffc07e', sunPower: 8.5, sky: '#f6e2cf', skyPower: 3.4, exposure: 3.8 },
+  { at: 4.3, sun: '#ff9a55', sunPower: 1.6, sky: '#cdb9c6', skyPower: 1.6, exposure: 4.6 },
+  { at: 4.55, sun: '#ff8a4a', sunPower: 0, sky: '#7f90c4', skyPower: 0.7, exposure: 6 },
+  { at: 5, sun: '#ff8a4a', sunPower: 0, sky: '#4a5f99', skyPower: 0.2, exposure: 7.2 },
 ];
 
 const a = new Color();
